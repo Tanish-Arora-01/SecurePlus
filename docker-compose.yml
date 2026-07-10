@@ -1,0 +1,72 @@
+services:
+  # ──────────────────────────────────────────────────────────
+  # Frontend Service (React + Vite served via Nginx)
+  # ──────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - secureplus_net
+
+  # ──────────────────────────────────────────────────────────
+  # Backend Service (Node.js + Express)
+  # ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    env_file:
+      - ./backend/.env
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - FRONTEND_URL=http://localhost
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/health', (r) => { if (r.statusCode !== 200) process.exit(1) })"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 45s
+    networks:
+      - secureplus_net
+
+  # ──────────────────────────────────────────────────────────
+  # ML Service (FastAPI + Tesseract OCR)
+  # ──────────────────────────────────────────────────────────
+  model_api:
+    build:
+      context: ./ModelApi
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./ModelApi/.env
+    environment:
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - S3_BUCKET_INPUT=${S3_BUCKET_INPUT:-secure-plus-input}
+      # Make sure AWS credentials are provided via environment or ~/.aws
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - secureplus_net
+
+networks:
+  secureplus_net:
+    driver: bridge

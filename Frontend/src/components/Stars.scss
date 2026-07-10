@@ -1,0 +1,64 @@
+@use "sass:math";
+
+@function random_range($min, $max) {
+  @return $min + math.floor(random() * ($max - $min + 1));
+}
+
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -10;
+}
+
+.star {
+  position: absolute;
+  background-color: white;
+  border-radius: 50%;
+  animation-name: twinkle;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+// Small stars
+@for $i from 1 through 60 {
+  .star:nth-child(#{$i}) {
+    width: 1px;
+    height: 1px;
+    top: #{random_range(0, 100)}vh;
+    left: #{random_range(0, 100)}vw;
+    animation-duration: #{random_range(2, 5)}s;
+    animation-delay: #{random_range(0, 4)}s;
+  }
+}
+
+// Medium stars
+@for $i from 61 through 80 {
+  .star:nth-child(#{$i}) {
+    width: 2px;
+    height: 2px;
+    top: #{random_range(0, 100)}vh;
+    left: #{random_range(0, 100)}vw;
+    animation-duration: #{random_range(3, 6)}s;
+    animation-delay: #{random_range(0, 5)}s;
+  }
+}
+
+// Large stars
+@for $i from 81 through 90 {
+  .star:nth-child(#{$i}) {
+    width: 3px;
+    height: 3px;
+    top: #{random_range(0, 100)}vh;
+    left: #{random_range(0, 100)}vw;
+    animation-duration: #{random_range(4, 7)}s;
+    animation-delay: #{random_range(0, 6)}s;
+  }
+}

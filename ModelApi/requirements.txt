@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+cloudinary
+opencv-python-headless
+pytesseract
+mediapipe==0.10.14
+regex
+requests
+numpy
+python-dotenv
+boto3

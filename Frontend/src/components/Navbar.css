@@ -1,0 +1,245 @@
+.navbar {
+  background: linear-gradient(135deg, rgba(15,23,42,0.65) 0%, rgba(30,41,59,0.6) 60%, rgba(51,65,85,0.55) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: #fff;
+  padding: 1rem 0;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 2px 1px rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transform: translateY(0);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hide navbar when parent wrapper has navbar--hidden class */
+.navbar-wrap.navbar--hidden .navbar {
+  transform: translateY(-100%);
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 3rem; /* Increased from 2rem */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: transparent;
+  background: linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,1));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+  margin-right: auto; /* Pushes links to the right */
+}
+
+.navbar-brand::before {
+  content: 'Secure+';
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: linear-gradient(135deg, #a78bfa, #8b5cf6, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 12px rgba(167,139,250,0.4));
+}
+
+.navbar-brand:hover::before {
+  opacity: 0.7;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 1rem; /* Reduced from 1.5rem for tighter spacing */
+  align-items: center;
+  margin-left: auto; /* Ensures alignment to right */
+  padding-right: 0; /* Remove any default padding */
+}
+
+.navbar-links a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  white-space: nowrap; /* Prevent wrapping */
+}
+
+.navbar-links a:hover {
+  color: rgba(255,255,255,1);
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-1px);
+}
+
+/* Profile link with icon */
+.navbar-profile {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem !important;
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px !important;
+  transition: all 0.3s ease;
+  margin-right: 0.5rem; /* Space before logout button */
+}
+
+.navbar-profile:hover {
+  background: rgba(255,255,255,0.15) !important;
+  border-color: rgba(167,139,250,0.4);
+  transform: translateY(-2px);
+}
+
+.navbar-profile svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.profile-name {
+  font-size: 0.95rem;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Logout button */
+.navbar-logout,
+.logout-btn {
+  padding: 0.5rem 1.25rem;
+  background: rgba(239,68,68,0.2);
+  border: 1px solid rgba(239,68,68,0.4);
+  border-radius: 8px;
+  color: rgba(252,165,165,1);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  margin-left: 0; /* Remove left margin */
+}
+
+.navbar-logout:hover,
+.logout-btn:hover {
+  background: rgba(239,68,68,0.3);
+  border-color: rgba(239,68,68,0.6);
+  transform: translateY(-1px);
+  color: rgba(254,202,202,1);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .navbar-container {
+    max-width: 100%;
+    padding: 0 2.5rem; /* Increased right padding */
+  }
+
+  .navbar-links {
+    gap: 0.75rem; /* Slightly reduced gap */
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 2rem; /* Increased from 1.5rem */
+  }
+
+  .navbar-links {
+    gap: 0.75rem;
+  }
+
+  .navbar-links a,
+  .navbar-logout,
+  .logout-btn {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.9rem; /* Increased right padding */
+  }
+
+  .profile-name {
+    display: none;
+  }
+
+  .navbar-profile {
+    padding: 0.5rem !important;
+    margin-right: 0.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    padding: 0.75rem 0;
+  }
+
+  .navbar-container {
+    padding: 0 1.5rem; /* Increased from 1rem */
+  }
+
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+
+  .navbar-links {
+    gap: 0.5rem;
+    padding-right: 0; /* Ensure no extra padding */
+  }
+
+  .navbar-links a,
+  .navbar-logout,
+  .logout-btn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.75rem;
+  }
+  
+  .navbar-profile {
+    margin-right: 0.25rem; /* Reduced margin on mobile */
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  .navbar-container {
+    padding: 0 1rem; /* Maintain minimum padding */
+  }
+
+  .navbar-links {
+    gap: 0.25rem; /* Tighter spacing on very small screens */
+  }
+
+  .navbar-links a {
+    padding: 0.4rem 0.6rem; /* Reduce padding further */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

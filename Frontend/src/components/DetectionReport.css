@@ -1,0 +1,214 @@
+/* ============================================================
+   Detection Report — Explainability Component Styles
+   ============================================================ */
+
+.detection-report {
+  margin-top: 1.5rem;
+}
+
+.detection-report h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ── Summary Bar ── */
+.detection-summary {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.summary-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  color: #cbd5e1;
+}
+
+.summary-chip .chip-value {
+  font-weight: 700;
+  color: #a78bfa;
+}
+
+.summary-chip.confidence .chip-value {
+  color: #34d399;
+}
+
+.summary-chip.time .chip-value {
+  color: #38bdf8;
+}
+
+/* ── Detection List ── */
+.detection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.detection-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.detection-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.detection-list::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 4px;
+}
+
+.detection-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.06);
+  transition: all 0.15s ease;
+}
+
+.detection-item:hover {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+/* ── Field Type Badge ── */
+.field-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.field-badge.email { background: rgba(244, 114, 182, 0.15); color: #f472b6; }
+.field-badge.phone { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+.field-badge.name { background: rgba(167, 139, 250, 0.15); color: #a78bfa; }
+.field-badge.password { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+.field-badge.pan { background: rgba(52, 211, 153, 0.15); color: #34d399; }
+.field-badge.aadhaar { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
+.field-badge.address { background: rgba(251, 146, 60, 0.15); color: #fb923c; }
+
+/* ── Detection Details ── */
+.detection-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.detection-text {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-family: 'Fira Code', 'Cascadia Code', monospace;
+  word-break: break-all;
+}
+
+.detection-meta {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.detection-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ── Confidence Bar ── */
+.confidence-bar-wrap {
+  width: 60px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.confidence-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.1);
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+.confidence-fill.high { background: linear-gradient(90deg, #34d399, #6ee7b7); }
+.confidence-fill.medium { background: linear-gradient(90deg, #fbbf24, #fde68a); }
+.confidence-fill.low { background: linear-gradient(90deg, #f87171, #fca5a5); }
+
+.confidence-label {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* ── Method Tag ── */
+.method-tag {
+  font-size: 0.65rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.1);
+  color: #818cf8;
+}
+
+/* ── Empty State ── */
+.detection-empty {
+  text-align: center;
+  padding: 1.5rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* ── Toggle Button ── */
+.detection-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #e2e8f0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.detection-toggle .toggle-arrow {
+  transition: transform 0.2s ease;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.detection-toggle .toggle-arrow.open {
+  transform: rotate(180deg);
+}
