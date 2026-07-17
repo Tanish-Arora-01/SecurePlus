@@ -9,7 +9,6 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import AnalyticsDashboard from './pages/AnalyticsDashboard';
 import SelectPage from './pages/SelectSecurity';
-import Aurora from './components/aurora/aurora';
 import Result from './pages/result';
 import ErrorBoundary from './components/ErrorBoundary';
 import './App.css';
@@ -29,8 +28,10 @@ function useHideOnScroll(threshold = 80, throttleMs = 120) {
       const delta = y - lastY.current;
 
       if (Math.abs(delta) > 3) {
-        if (y > threshold && delta > 0) setHidden(true);  // scrolling down, past threshold
-        else if (delta < 0) setHidden(false);             // scrolling up
+        // delta > 0 means scrolling down (page moves up) -> Hide navbar
+        if (y > threshold && delta > 0) setHidden(true);  
+        // delta < 0 means scrolling up (page moves down) -> Show navbar
+        else if (delta < 0 || y <= threshold) setHidden(false); 
       }
       lastY.current = y;
     };
@@ -40,9 +41,7 @@ function useHideOnScroll(threshold = 80, throttleMs = 120) {
   }, [threshold, throttleMs]);
 
   return hidden;
-}
-
-/**
+}/**
  * GuestRoute — redirects authenticated users away from login/register.
  */
 function GuestRoute({ children }) {
@@ -60,20 +59,6 @@ function AppContent() {
 
   return (
     <>
-      {/* Aurora WebGL Background - Global for all pages */}
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        zIndex: 0,
-        overflow: 'hidden',
-        pointerEvents: 'none'
-      }}>
-        <Aurora />
-      </div>
-
       {showNavbar && (
         <div className={`navbar-wrap ${navHidden ? 'navbar--hidden' : ''}`}>
           <Navbar />

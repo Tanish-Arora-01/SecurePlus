@@ -70,12 +70,12 @@ function Result() {
   };
 
   const handleRegenerate = () => {
-    navigate('/select', { state: { image } });
+    navigate('/select', { state: { image: location.state.originalImage } });
   };
 
-const handleAddFields = () => {
-  navigate('/select', { state: { image, preselectedFields: fields } });
-};
+  const handleAddFields = () => {
+    navigate('/select', { state: { image: location.state.originalImage, preselectedFields: fields } });
+  };
 
   const handleNewDocument = () => {
     navigate('/dashboard');

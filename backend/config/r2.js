@@ -1,6 +1,6 @@
 const { S3Client } = require('@aws-sdk/client-s3');
 
-// Cloudflare R2 configuration for Secure+
+// Cloudflare R2 configuration for Polaris
 const r2Client = new S3Client({
   region: 'auto',
   endpoint: 'https://bc5bf56aa2bfd2d8da28a1cc0dbf5bb0.r2.cloudflarestorage.com',

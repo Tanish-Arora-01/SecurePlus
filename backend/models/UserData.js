@@ -1,4 +1,4 @@
-// MongoDB User Data Schema for Secure+
+// MongoDB User Data Schema for Polaris
 const mongoose = require('mongoose');
 
 const UserDataSchema = new mongoose.Schema({

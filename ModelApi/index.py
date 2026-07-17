@@ -36,7 +36,7 @@ face_detection = mp_face_detection.FaceDetection(
 # ============================================================
 # 🌍 FastAPI setup
 # ============================================================
-app = FastAPI(title="Secure+ OCR Smart Erase API", version="9.0")
+app = FastAPI(title="Polaris OCR Smart Erase API", version="9.0")
 
 app.add_middleware(
     CORSMiddleware,

@@ -1,6 +1,6 @@
-# SecurePlus — Project Upgrade Strategy
+# Polaris — Project Upgrade Strategy
 
-> **One-line summary**: SecurePlus has a genuine, defensible product idea (AI-powered PII redaction from document images) with a polished visual frontend, but needs backend hardening, real ML integration, a testing/security layer, and observable infrastructure to cross the line from "nice demo" to "impressive engineering project."
+> **One-line summary**: Polaris has a genuine, defensible product idea (AI-powered PII redaction from document images) with a polished visual frontend, but needs backend hardening, real ML integration, a testing/security layer, and observable infrastructure to cross the line from "nice demo" to "impressive engineering project."
 
 ---
 
@@ -22,7 +22,7 @@
 
 ### Architecture Overview
 
-SecurePlus is a **three-tier full-stack application** for privacy-focused document image redaction:
+Polaris is a **three-tier full-stack application** for privacy-focused document image redaction:
 
 | Tier | Technology | Files |
 |------|-----------|-------|
@@ -957,7 +957,7 @@ SecurePlus is a **three-tier full-stack application** for privacy-focused docume
 | B4 | Backend orchestration route |
 | F3 | End-to-end redaction flow |
 
-**Why these work together:** These five changes transform SecurePlus from a disconnected UI shell into a functional product. You can't demo anything meaningful without them.
+**Why these work together:** These five changes transform Polaris from a disconnected UI shell into a functional product. You can't demo anything meaningful without them.
 
 **Interview-ready for:** Full-stack Engineer, SDE, Backend Engineer
 
@@ -1262,7 +1262,7 @@ In strict order of implementation:
 
 **Total time for all 5: ~24 hours**
 
-After these 5 upgrades, SecurePlus transforms from a **broken demo with leaked credentials** into a **working, secure, well-documented full-stack application** that can hold up in any engineering interview.
+After these 5 upgrades, Polaris transforms from a **broken demo with leaked credentials** into a **working, secure, well-documented full-stack application** that can hold up in any engineering interview.
 
 ---
 
@@ -1288,4 +1288,4 @@ After these 5 upgrades, SecurePlus transforms from a **broken demo with leaked c
 
 ---
 
-> **"Why this project becomes stronger"**: SecurePlus has a genuinely defensible product thesis — AI-powered PII redaction for Indian identity documents — that touches computer vision, NLP, full-stack development, cloud services, and data privacy. With the recommended upgrades, it transforms from a visually polished demo with broken internals into a production-like, testable, secure, multi-service application that generates strong talking points across frontend, backend, AI/ML, data, DevOps, and security interviews.
+> **"Why this project becomes stronger"**: Polaris has a genuinely defensible product thesis — AI-powered PII redaction for Indian identity documents — that touches computer vision, NLP, full-stack development, cloud services, and data privacy. With the recommended upgrades, it transforms from a visually polished demo with broken internals into a production-like, testable, secure, multi-service application that generates strong talking points across frontend, backend, AI/ML, data, DevOps, and security interviews.

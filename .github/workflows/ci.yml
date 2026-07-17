@@ -1,5 +1,5 @@
 # ============================================================
-# Secure+ CI/CD Pipeline
+# Polaris CI/CD Pipeline
 # Runs lint → test → build on every push and pull request
 # ============================================================
 name: CI

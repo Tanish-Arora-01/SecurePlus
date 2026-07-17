@@ -20,7 +20,7 @@ describe('Navbar Component', () => {
     const authValue = { isAuthenticated: false, user: null, logout: vi.fn() };
     renderWithAuth(<Navbar />, { authValue });
     
-    expect(screen.getByText('Secure+')).toBeInTheDocument();
+    expect(screen.getByText('Polaris')).toBeInTheDocument();
     expect(screen.getByText('Login')).toBeInTheDocument();
     expect(screen.getByText('Register')).toBeInTheDocument();
     expect(screen.queryByText('Dashboard')).not.toBeInTheDocument();

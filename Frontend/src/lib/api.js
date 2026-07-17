@@ -55,3 +55,12 @@ export async function blurImageRequest({ mlApiUrl, src, fields, targetName }) {
   if (!res.ok) throw new Error('Failed to process image');
   return res.json();
 }
+
+export async function deleteImage(API_URL, token, imageId) {
+  const res = await fetch(`${API_URL}/api/images/${imageId}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  if (!res.ok) throw new Error('Failed to delete image');
+  return res.json();
+}

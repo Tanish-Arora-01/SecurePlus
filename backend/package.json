@@ -1,7 +1,7 @@
 {
-  "name": "secureplus-backend",
+  "name": "polaris-backend",
   "version": "1.0.0",
-  "description": "Backend for Secure+ AI-powered privacy protection system",
+  "description": "Backend for Polaris AI-powered privacy protection system",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

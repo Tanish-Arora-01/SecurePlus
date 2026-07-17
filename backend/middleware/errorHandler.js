@@ -1,4 +1,4 @@
-// Centralized error handling middleware for Secure+
+// Centralized error handling middleware for Polaris
 const logger = require('../config/logger');
 
 /**

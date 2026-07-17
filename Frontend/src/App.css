@@ -7,35 +7,22 @@
   padding: 0;
 }
 
-/* Navbar hide/show on scroll */
+/* Floating navbar hide/show on scroll */
 .navbar-wrap {
-  position: sticky;        /* or fixed if preferred */
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
-  transition: transform 220ms ease, opacity 220ms ease;
-  will-change: transform, opacity;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+  will-change: transform;
+  pointer-events: none;
 }
 
 .navbar-wrap.navbar--hidden {
   transform: translateY(-100%);
-  opacity: 0.98; /* optional subtle fade */
+  opacity: 0;
 }
-
-/* If Navbar is already fixed internally, you can switch to: */
-/*
-.navbar-wrap {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-}
-*/
-
-/* Optional: compensate for navbar height to prevent content jump
-   Adjust 64px to your Navbar height so content isn't covered when sticky/fixed */
-/*
-body {
-  padding-top: 64px;
-}
-*/
 
 /* existing demo styles below */
 .logo { height: 6em; padding: 1.5em; will-change: filter; transition: filter 300ms; }
@@ -51,9 +38,6 @@ body {
 }
 .card { padding: 2em; }
 .read-the-docs { color: #888; }
-
-/* Use overlay scrollbars so transparent tracks look seamless (Chromium/Edge) */
-html, body { overflow: overlay; }
 
 /* WebKit (Chrome/Edge/Safari) */
 ::-webkit-scrollbar {

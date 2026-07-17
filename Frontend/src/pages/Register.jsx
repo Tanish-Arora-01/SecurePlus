@@ -18,6 +18,20 @@ function Register() {
     e.preventDefault();
     setError('');
     setSuccess('');
+    
+    if (!username.trim() || !email.trim() || !password.trim()) {
+      setError('Please fill in all fields.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters long.');
+      return;
+    }
+
     setLoading(true);
 
     const result = await register(username, email, password);
@@ -44,12 +58,36 @@ function Register() {
   const successId = 'register-success';
 
   return (
-    <div className="auth-wrap">
-      <div className="auth-container">
-        <h2>Register for Secure+</h2>
+    <div className="auth-wrap auth-wrap--register">
+      <div className="auth-container auth-container--register">
+        <div className="auth-kicker" aria-hidden="true">
+          <span className="auth-kicker-mark" />
+          Polaris / Secure workspace
+        </div>
+        <h2>Register for Polaris</h2>
         <p className="auth-subtitle">Create an account to join with us.</p>
 
         <form onSubmit={handleSubmit} noValidate>
+          {error && (
+            <div className="alert-box alert-error" id={errorId} role="alert" aria-live="assertive">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span>{error}</span>
+            </div>
+          )}
+          {success && (
+            <div className="alert-box alert-success" id={successId} role="status" aria-live="polite">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>{success}</span>
+            </div>
+          )}
+
           <div className="form-field">
             <label className="auth-label" htmlFor={usernameId}>Username</label>
             <input
@@ -127,16 +165,6 @@ function Register() {
             {loading ? 'Registering...' : 'Register'}
           </button>
 
-          {error && (
-            <p id={errorId} className="error" role="alert" aria-live="assertive">
-              {error}
-            </p>
-          )}
-          {success && (
-            <p id={successId} className="success" role="status" aria-live="polite">
-              {success}
-            </p>
-          )}
         </form>
 
         <p>Already have an account? <Link to="/login">Login</Link></p>

@@ -1,10 +1,10 @@
-// API routes for Secure+
+// API routes for Polaris
 const express = require('express');
 const router = express.Router();
 const UserData = require('../models/UserData');
 const authMiddleware = require('../middleware/auth');
 const upload = require('../config/multer');
-const { PutObjectCommand } = require('@aws-sdk/client-s3');
+const { PutObjectCommand, DeleteObjectCommand } = require('@aws-sdk/client-s3');
 const r2Client = require('../config/r2');
 const crypto = require('crypto');
 const path = require('path');
@@ -26,8 +26,8 @@ router.post('/upload', authMiddleware, upload.single('image'), async (req, res, 
 
   try {
     const fileExtension = path.extname(req.file.originalname) || '.png';
-    const uniqueFilename = `secureplus/${crypto.randomBytes(16).toString('hex')}${fileExtension}`;
-    const bucketName = 'secureplus';
+    const uniqueFilename = `polaris/${crypto.randomBytes(16).toString('hex')}${fileExtension}`;
+    const bucketName = process.env.R2_BUCKET_NAME || 'secureplus';
     const publicDomain = process.env.R2_PUBLIC_URL || 'https://cdn.tanisharora.me';
     
     // Construct final URL
@@ -100,6 +100,66 @@ router.get('/images', authMiddleware, async (req, res, next) => {
       pages: Math.ceil(total / limit),
     });
   } catch (err) {
+    next(err);
+  }
+});
+
+// ============================================================
+// Delete user's image — requires authentication, scoped to user
+// ============================================================
+router.delete('/images/:id', authMiddleware, async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    
+    // Find the image by ID first
+    const imageDoc = await UserData.findById(id);
+    
+    if (!imageDoc) {
+      return res.status(404).json({ error: 'Image not found.' });
+    }
+
+    if (imageDoc.userId.toString() !== req.user.userId.toString()) {
+      return res.status(403).json({ error: 'Unauthorized to delete this image.' });
+    }
+
+    // Extract key from URL
+    // URL format: https://cdn.tanisharora.me/polaris/[hash].png
+    const publicDomain = process.env.R2_PUBLIC_URL || 'https://cdn.tanisharora.me';
+    let key = imageDoc.imageUrl;
+    if (key.startsWith(publicDomain)) {
+      key = key.substring(publicDomain.length);
+      // Remove leading slash if any
+      if (key.startsWith('/')) {
+        key = key.substring(1);
+      }
+    } else {
+      // Fallback: try to extract everything after the last slash if it doesn't match the domain exactly
+      const urlParts = new URL(imageDoc.imageUrl);
+      key = urlParts.pathname.substring(1); // removes leading slash
+    }
+
+    const bucketName = process.env.R2_BUCKET_NAME || 'secureplus';
+
+    // Delete from R2
+    try {
+      const deleteCommand = new DeleteObjectCommand({
+        Bucket: bucketName,
+        Key: key,
+      });
+      await r2Client.send(deleteCommand);
+    } catch (r2Err) {
+      req.log.error({ err: r2Err, key }, 'Failed to delete image from R2');
+      // We log the error but still proceed to delete from DB to prevent orphaned DB entries
+    }
+
+    // Delete from DB
+    await UserData.deleteOne({ _id: id });
+
+    req.log.info({ imageId: id, userId: req.user.userId }, 'Image deleted successfully');
+    
+    return res.json({ message: 'Image deleted successfully.' });
+  } catch (err) {
+    req.log.error({ err }, 'Failed to delete image');
     next(err);
   }
 });

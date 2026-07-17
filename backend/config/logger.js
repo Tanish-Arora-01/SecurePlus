@@ -1,4 +1,4 @@
-// Structured logger for Secure+ backend — Pino
+// Structured logger for Polaris backend — Pino
 const pino = require('pino');
 
 const isProduction = process.env.NODE_ENV === 'production';
@@ -17,7 +17,7 @@ const logger = pino({
 
   // Base fields attached to every log line
   base: {
-    service: 'secureplus-api',
+    service: 'polaris-api',
     env: process.env.NODE_ENV || 'development',
   },
 

@@ -1,4 +1,4 @@
-// Analytics routes for Secure+
+// Analytics routes for Polaris
 const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');

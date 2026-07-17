@@ -1,18 +1,4 @@
 services:
-  # ──────────────────────────────────────────────────────────
-  # Frontend Service (React + Vite served via Nginx)
-  # ──────────────────────────────────────────────────────────
-  frontend:
-    build:
-      context: ./Frontend
-      dockerfile: Dockerfile
-    ports:
-      - "80:80"
-    depends_on:
-      backend:
-        condition: service_healthy
-    networks:
-      - secureplus_net
 
   # ──────────────────────────────────────────────────────────
   # Backend Service (Node.js + Express)
@@ -23,6 +9,9 @@ services:
       dockerfile: Dockerfile
     ports:
       - "5000:5000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
     dns:
       - 8.8.8.8
       - 8.8.4.4
@@ -39,7 +28,7 @@ services:
       retries: 5
       start_period: 45s
     networks:
-      - secureplus_net
+      - polaris_net
 
   # ──────────────────────────────────────────────────────────
   # ML Service (FastAPI + Tesseract OCR)
@@ -54,7 +43,7 @@ services:
       - ./ModelApi/.env
     environment:
       - AWS_REGION=${AWS_REGION:-us-east-1}
-      - S3_BUCKET_INPUT=${S3_BUCKET_INPUT:-secure-plus-input}
+      - S3_BUCKET_INPUT=${S3_BUCKET_INPUT:-polaris-input}
       # Make sure AWS credentials are provided via environment or ~/.aws
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
       - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
@@ -65,8 +54,29 @@ services:
       retries: 3
       start_period: 15s
     networks:
-      - secureplus_net
+      - polaris_net
+
+  # ──────────────────────────────────────────────────────────
+  # MongoDB Service (Local Database)
+  # ──────────────────────────────────────────────────────────
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - polaris_net
 
 networks:
-  secureplus_net:
+  polaris_net:
     driver: bridge
+
+volumes:
+  mongodb_data:

@@ -28,11 +28,11 @@ test.describe('Authentication Flow', () => {
 
     // Navigate to home page
     await page.goto('/');
-    await expect(page.getByText('Secure+')).toBeVisible();
+    await expect(page.getByText('Polaris')).toBeVisible();
 
     // Go to register page
     await page.getByRole('link', { name: 'Register' }).click();
-    await expect(page.locator('h2')).toHaveText('Register for Secure+');
+    await expect(page.locator('h2')).toHaveText('Register for Polaris');
 
     // Fill registration form
     await page.getByLabel('Username').fill('testuser');
@@ -46,7 +46,7 @@ test.describe('Authentication Flow', () => {
     // (Assuming the app redirects to login or shows success message)
     // We will just navigate to Login manually to be safe if redirect isn't instant
     await page.goto('/login');
-    await expect(page.locator('h2')).toHaveText('Login to Secure+');
+    await expect(page.locator('h2')).toHaveText('Login to Polaris');
 
     // Fill login form
     await page.getByLabel('Email').fill('test@example.com');

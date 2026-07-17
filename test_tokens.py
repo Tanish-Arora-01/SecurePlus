@@ -1,5 +1,5 @@
 import cv2, numpy as np, requests, pytesseract
-url = 'https://res.cloudinary.com/dlqmb0jce/image/upload/v1783148424/secureplus/tou5jk3kqqdwhw5qnozo.png'
+url = 'https://res.cloudinary.com/dlqmb0jce/image/upload/v1783148424/polaris/tou5jk3kqqdwhw5qnozo.png'
 resp = requests.get(url)
 np_img = np.frombuffer(resp.content, np.uint8)
 img = cv2.imdecode(np_img, cv2.IMREAD_COLOR)

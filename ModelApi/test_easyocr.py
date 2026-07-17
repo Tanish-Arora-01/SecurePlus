@@ -3,7 +3,7 @@ import urllib.request
 import cv2
 import numpy as np
 
-url = "https://res.cloudinary.com/dlqmb0jce/image/upload/v1783148424/secureplus/tou5jk3kqqdwhw5qnozo.png"
+url = "https://res.cloudinary.com/dlqmb0jce/image/upload/v1783148424/polaris/tou5jk3kqqdwhw5qnozo.png"
 req = urllib.request.urlopen(url)
 arr = np.asarray(bytearray(req.read()), dtype=np.uint8)
 img = cv2.imdecode(arr, -1)

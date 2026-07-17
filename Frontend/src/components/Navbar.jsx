@@ -1,7 +1,6 @@
-import React, { useState, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import ProfileCard from './profileCard/ProfileCard';
 import './Navbar.css';
 
 // Profile icon component
@@ -15,63 +14,64 @@ const IconProfile = () => (
 function Navbar() {
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
-  const [showProfileCard, setShowProfileCard] = useState(false);
-  const profileBtnRef = useRef(null);
-
   const handleLogout = () => {
     logout();
-    setShowProfileCard(false);
     navigate('/');
   };
 
-  const handleProfileClick = (e) => {
-    e.preventDefault();
-    setShowProfileCard(prev => !prev);
-  };
-
   return (
-    <>
       <nav className="navbar">
         <div className="navbar-container">
           <Link to="/" className="navbar-brand">
-            Secure+
+            Polaris
           </Link>
           <div className="navbar-links">
-            {isAuthenticated && <Link to="/dashboard">Dashboard</Link>}
-            {isAuthenticated && <Link to="/analytics">Analytics</Link>}
+            {isAuthenticated && (
+              <NavLink
+                to="/dashboard"
+                className={({ isActive }) => `navbar-link${isActive ? ' is-active' : ''}`}
+              >
+                Dashboard
+              </NavLink>
+            )}
+            {isAuthenticated && (
+              <NavLink
+                to="/analytics"
+                className={({ isActive }) => `navbar-link${isActive ? ' is-active' : ''}`}
+              >
+                Analytics
+              </NavLink>
+            )}
             
             {isAuthenticated ? (
               <>
-                <button 
-                  ref={profileBtnRef}
-                  className="navbar-profile" 
-                  onClick={handleProfileClick}
-                  aria-label="Profile"
-                >
+                <div className="navbar-profile" style={{ cursor: 'default' }}>
                   <IconProfile />
                   {user?.username && <span className="profile-name">{user.username}</span>}
-                </button>
+                </div>
                 <button className="navbar-logout" onClick={handleLogout}>
                   Logout
                 </button>
               </>
             ) : (
               <>
-                <Link to="/login">Login</Link>
-                <Link to="/register">Register</Link>
+                <NavLink
+                  to="/login"
+                  className={({ isActive }) => `navbar-link${isActive ? ' is-active' : ''}`}
+                >
+                  Login
+                </NavLink>
+                <NavLink
+                  to="/register"
+                  className={({ isActive }) => `navbar-link${isActive ? ' is-active' : ''}`}
+                >
+                  Register
+                </NavLink>
               </>
             )}
           </div>
         </div>
       </nav>
-
-      <ProfileCard 
-        user={user} 
-        isOpen={showProfileCard} 
-        onClose={() => setShowProfileCard(false)}
-        buttonRef={profileBtnRef}
-      />
-    </>
   );
 }
 

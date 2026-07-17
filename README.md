@@ -1,4 +1,4 @@
-# Secure+ — AI-Powered Privacy Protection System
+# Polaris — AI-Powered Privacy Protection System
 
 > Upload document images, select sensitive fields to protect, and download privacy-ready versions with PII automatically redacted.
 
@@ -74,7 +74,7 @@ graph LR
 ## Project Structure
 
 ```
-SecurePlus/
+Polaris/
 ├── Frontend/                   # React SPA (Vite)
 │   ├── src/
 │   │   ├── components/         # Navbar, Aurora, ProfileCard, ProtectedRoute
@@ -117,8 +117,8 @@ SecurePlus/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/SecurePlus.git
-cd SecurePlus
+git clone https://github.com/your-username/Polaris.git
+cd Polaris
 ```
 
 ### 2. Backend setup

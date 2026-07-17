@@ -1,4 +1,4 @@
-// Zod validation schemas and middleware for Secure+
+// Zod validation schemas and middleware for Polaris
 const { z } = require('zod');
 
 // ============================================================

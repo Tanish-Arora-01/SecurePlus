@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { blurImageRequest } from '../lib/api';
@@ -216,6 +216,7 @@ function SelectPage() {
             Back
           </button>
           <div className="select-title">
+            <p className="select-eyebrow">Redaction workflow / 01</p>
             <h2>Choose credentials to secure</h2>
             <p className="muted">
               {selected.size === 0 
@@ -224,10 +225,19 @@ function SelectPage() {
               }
             </p>
           </div>
+          <div className="select-progress" aria-label="Current workflow step">
+            <span className="select-progress-label">Step</span>
+            <span className="select-progress-value">01 <i>/ 02</i></span>
+          </div>
         </div>
 
         <div className="select-content">
-          <div className="select-image-wrap">
+          <div className="select-preview-column">
+            <div className="select-panel-heading">
+              <span className="select-panel-label">Source document</span>
+              <span className="select-panel-meta">Preview</span>
+            </div>
+            <div className="select-image-wrap">
             {src ? (
               <img className="select-image" src={src} alt="Document to secure" />
             ) : (
@@ -240,10 +250,18 @@ function SelectPage() {
                 <p>No image selected</p>
               </div>
             )}
+            </div>
+            <p className="select-preview-note">Your original image stays unchanged. Choose the fields to remove from the secured copy.</p>
           </div>
 
           <div className="select-options-section">
-            <h3>Select fields to protect</h3>
+            <div className="select-section-heading">
+              <div>
+                <span className="select-panel-label">Sensitive fields</span>
+                <h3>Select fields to protect</h3>
+              </div>
+              <span className="selection-count">{String(selected.size).padStart(2, '0')} selected</span>
+            </div>
             <div className="select-options-grid" role="group" aria-label="PII to secure">
               {options.map((opt) => {
                 const active = selected.has(opt.key);
@@ -257,45 +275,47 @@ function SelectPage() {
                   >
                     <span className="chip-icon">{opt.icon}</span>
                     <span className="chip-label">{opt.label}</span>
-                    {active && (
-                      <svg className="chip-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    )}
+                    <span className="chip-indicator" aria-hidden="true">
+                      {active && (
+                        <svg className="chip-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      )}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            {selected.has('name') && (
-              <div className="name-input-section" style={{ marginTop: '20px' }}>
-                <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500', color: 'var(--text)' }}>
-                  Name to redact (optional)
-                </label>
-                <input 
-                  type="text" 
-                  className="input-field" 
-                  placeholder="e.g. Tanish Arora" 
-                  value={targetName}
-                  onChange={(e) => setTargetName(e.target.value)}
-                  style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)' }}
-                />
-                <p className="muted" style={{ fontSize: '0.85rem', marginTop: '6px' }}>
-                  Providing a name helps the AI locate it accurately, even without a "Name:" label.
-                </p>
-              </div>
-            )}
+            <div className="name-input-section">
+              <label htmlFor="target-name">Optional name match</label>
+              <input 
+                id="target-name"
+                type="text" 
+                className="input-field" 
+                placeholder="e.g. Tanish Arora" 
+                value={targetName}
+                onChange={(e) => setTargetName(e.target.value)}
+              />
+              <p className="muted">
+                Providing a name helps the AI locate it accurately, even without a &quot;Name:&quot; label.
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="select-footer">
-          <button className="btn-ghost" onClick={() => setSelected(new Set())} disabled={selected.size === 0}>
+        <div className="select-actions">
+          <button className="btn-secondary" onClick={() => setSelected(new Set())} disabled={selected.size === 0}>
             Clear selection
           </button>
           <div className="select-action-panel">
-            {error && <p className="error-msg" style={{marginBottom: '1rem'}}>{error}</p>}
+            {error && (
+              <span className="error-msg">
+                {error}
+              </span>
+            )}
             <button
-              className="btn-primary btn-block"
+              className="btn-primary"
               onClick={handleContinue}
               disabled={selected.size === 0 || blurMutation.isPending}
             >

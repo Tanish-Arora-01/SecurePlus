@@ -19,6 +19,16 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    
+    if (!email.trim() || !password.trim()) {
+      setError('Please fill in all fields.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
     setLoading(true);
 
     const result = await login(email, password);
@@ -41,12 +51,27 @@ function Login() {
   const errorId = 'login-error';
 
   return (
-    <div className="auth-wrap">
-    <div className="auth-container">
-      <h2>Login to Secure+</h2>
+    <div className="auth-wrap auth-wrap--login">
+    <div className="auth-container auth-container--login">
+        <div className="auth-kicker" aria-hidden="true">
+          <span className="auth-kicker-mark" />
+          Polaris / Secure workspace
+        </div>
+        <h2>Login to Polaris</h2>
       <p className="auth-subtitle">Welcome back</p>
 
       <form onSubmit={handleSubmit} noValidate>
+        {error && (
+          <div className="alert-box alert-error" id={errorId} role="alert" aria-live="assertive">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>{error}</span>
+          </div>
+        )}
+
         <div className="form-field">
           <label className="auth-label" htmlFor={emailId}>Email</label>
           <input
@@ -109,11 +134,6 @@ function Login() {
           {loading ? 'Logging in...' : 'Login'}
         </button>
 
-        {error && (
-          <p id={errorId} className="error" role="alert" aria-live="assertive">
-            {error}
-          </p>
-        )}
       </form>
 
       <p>Don't have an account? <Link to="/register">Register</Link></p>

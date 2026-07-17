@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # ──────────────────────────────────────────────────────────
+  # Backend Service (Node.js + Express)
+  # ──────────────────────────────────────────────────────────
+  backend:
+    image: your-dockerhub-username/polaris-backend:latest
+    container_name: polaris-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    # ----------------------------------------------------
+    # Resource Constraints for 1GB RAM (t2.micro)
+    # Node.js is lightweight, capping at 30% CPU & 300MB RAM
+    # ----------------------------------------------------
+    deploy:
+      resources:
+        limits:
+          cpus: '0.3'
+          memory: 300M
+        reservations:
+          cpus: '0.1'
+          memory: 150M
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5000/health', (r) => { if (r.statusCode !== 200) process.exit(1) })"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    networks:
+      - polaris_net
+
+  # ──────────────────────────────────────────────────────────
+  # ML Service (FastAPI + Pytesseract OCR)
+  # ──────────────────────────────────────────────────────────
+  model_api:
+    image: your-dockerhub-username/polaris-modelapi:latest
+    container_name: polaris-modelapi
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./ModelApi/.env
+    restart: unless-stopped
+    # ----------------------------------------------------
+    # Resource Constraints for 1GB RAM (t2.micro)
+    # OCR (OpenCV/Tesseract) is heavy. 
+    # Capped at 60% CPU and 600MB RAM.
+    # Total RAM Limits (300M + 600M = 900M) leaving ~100MB for OS.
+    # ----------------------------------------------------
+    deploy:
+      resources:
+        limits:
+          cpus: '0.6'
+          memory: 600M
+        reservations:
+          cpus: '0.2'
+          memory: 250M
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - polaris_net
+
+networks:
+  polaris_net:
+    driver: bridge
